@@ -1,20 +1,10 @@
 
-import { useState } from "react";
-import EjemploUseEffect from "./EjemploUseEffect";
+import ExampleMemoizationTable from "./Memoization/ExampleMemoizationTable";
 
-
-function App(){
-
-  const [mostrar, setMostrar] = useState(true);
-
-  return (
+export default function App(){
+  return(
     <>
-      <input type="checkbox" defaultChecked={mostrar} onChange={ e => setMostrar(e.target.checked)}/>
-      Mostrar Componente
-
-      {mostrar ? <EjemploUseEffect/> : undefined}
+      <ExampleMemoizationTable/>
     </>
   )
 }
-
-export default App;
