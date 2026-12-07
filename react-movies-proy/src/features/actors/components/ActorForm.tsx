@@ -6,16 +6,19 @@ import * as yup from "yup";
 import firstLetterUppercase from "../../../validations/firstLetterUppercase";
 import dateMustNotBeInTheFuture from "../../../validations/dateMustNotBeInTheFuture";
 import { yupResolver } from "@hookform/resolvers/yup";
+import SelectImage from "../../../components/SelectImage/SelectImage";
 
 export default function ActorForm(props: ActorFormProps){
 
-    const {register, handleSubmit,
+    const {register, handleSubmit, setValue,
         formState: {errors, isValid, isSubmitting}
     } = useForm<ActorCreation>({
         resolver: yupResolver(validationRules),
         defaultValues : props.model ?? {name:''},
         mode: 'onChange'
     });
+
+    const currentImageURL : string | undefined = props.model?.picture ? props.model?.picture as string : undefined;
 
     return(
         <>
@@ -35,6 +38,10 @@ export default function ActorForm(props: ActorFormProps){
                 </div>
 
                 {/* el && valida si existen errores en errors.name entonces renderiza el <p> </p> */}
+
+                <SelectImage 
+                imageUrl={currentImageURL}
+                selectedImage={file => setValue('picture', file)}/>
 
                 <div className="mt-2">
                     <Button disabled={!isValid || isSubmitting} 

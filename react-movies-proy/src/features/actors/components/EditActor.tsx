@@ -17,7 +17,7 @@ export default function EditActor(){
 
     useEffect( () => {
         const timerId = setTimeout(() => {
-            setModel({name: 'Ismael', dateOfBirth:'2002-11-23'})
+            setModel({name: 'Lea Drinda', dateOfBirth:'2002-11-23', picture: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Lea_Drinda_VDFK2025-3312_%28cropped%29.jpg/250px-Lea_Drinda_VDFK2025-3312_%28cropped%29.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail'})
         }, 1000);
 
         return() => clearTimeout(timerId);
