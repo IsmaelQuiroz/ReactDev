@@ -9,7 +9,7 @@ function App() {
     <>
       <BrowserRouter>
         <Menu />
-        <div className="container">
+        <div className="container mb-5">
           <RoutesApp/>
         </div>
       </BrowserRouter>

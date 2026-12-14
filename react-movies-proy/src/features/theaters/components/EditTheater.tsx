@@ -19,7 +19,7 @@ export default function EditTheater(){
 
     useEffect(() => {
             const timerId = setTimeout(() => {
-                setModel({name : 'Sambil' + id});
+                setModel({name : 'Primaria Rafael Valenzuela' + id, latitude: 20.55459351547166, longitude : -97.47692048549652});
             },1000);
 
             return () => clearTimeout(timerId);
